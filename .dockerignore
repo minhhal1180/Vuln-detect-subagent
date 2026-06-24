@@ -1,0 +1,18 @@
+.git
+.gitignore
+.gitattributes
+**/__pycache__
+*.py[cod]
+.venv
+venv
+.vscode
+.idea
+# dev-only — not needed in the verifier image
+scripts/
+examples/
+*.md
+agent/.mem0_faiss/
+agent/**/history.db
+*.mem0/
+repo_cache/
+*_repo_cache/

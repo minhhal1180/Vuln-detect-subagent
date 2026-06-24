@@ -1,0 +1,29 @@
+# Memory-safety verifier service. The model is served separately by vLLM (point VLLM_BASE_URL at it).
+#   docker compose up --build
+#   curl -s localhost:8731/verify -d '{"code":"char b[8]; memcpy(b,s,16);"}'
+services:
+  verifier:
+    build: .
+    image: memsafe-verifier:latest
+    container_name: memsafe-verifier
+    ports:
+      - "8731:8731"
+    environment:
+      # a vLLM OpenAI endpoint serving the model (HuggingFace Mizhhall/qwen2.5-coder-3b-memsafe-v7.1).
+      # host.docker.internal reaches a vLLM running on the Docker host.
+      VLLM_BASE_URL: ${VLLM_BASE_URL:-http://host.docker.internal:8000/v1}
+      SERVED_MODEL: ${SERVED_MODEL:-v7.1}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # needed on Linux to reach a host-side vLLM
+    restart: unless-stopped
+
+  # Optional: run vLLM in-compose instead of on the host (needs an NVIDIA GPU + nvidia-container-toolkit).
+  # Uncomment, then set VLLM_BASE_URL=http://vllm:8000/v1 for the verifier above.
+  # vllm:
+  #   image: vllm/vllm-openai:latest
+  #   command: ["--model", "Mizhhall/qwen2.5-coder-3b-memsafe-v7.1", "--served-model-name", "v7.1"]
+  #   ports: ["8000:8000"]
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]

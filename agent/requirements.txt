@@ -1,0 +1,14 @@
+# AutoGen — Microsoft v0.4+ line (NOT pyautogen / ag2; register_reply does not exist here)
+autogen-agentchat>=0.7,<0.8
+autogen-ext[openai]>=0.7,<0.8
+
+# Mem0 OSS self-hosted (use `from mem0 import Memory`, not MemoryClient)
+mem0ai==2.0.7
+faiss-cpu                 # local vector store
+sentence-transformers     # local embedder (all-MiniLM-L6-v2, 384 dims) — no external API
+
+# Optional: precise C/C++ array-size resolution in cpp_symbol.py (degrades gracefully if absent)
+tree-sitter>=0.23
+tree-sitter-cpp>=0.23
+
+# vLLM is installed/served separately in a GPU env (see serve_model.sh); ripgrep must be on PATH.

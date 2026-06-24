@@ -1,0 +1,12 @@
+# Agent-framework dependencies.
+#
+# The verifier service (service/) and the offline soundness gate
+# (scripts/adversarial_invariant.py, scripts/triage_smoke.py) are STDLIB-ONLY — nothing below is
+# needed to run them. The model is served separately via a vLLM OpenAI endpoint (weights on HuggingFace).
+
+# Live agent loop (AutoGen + Mem0) + cpp_symbol tree-sitter resolution:
+-r agent/requirements.txt
+
+# Optional orchestrator adapters (install whichever you call):
+#   pip install "anthropic[bedrock]"   # examples/claude_verifier_tool.py  (direct API or AWS Bedrock)
+#   pip install openai                 # examples/openai_verifier_tool.py

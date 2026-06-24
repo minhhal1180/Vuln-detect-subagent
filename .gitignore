@@ -1,0 +1,73 @@
+# Secrets — never commit your API key
+.env
+.env.*
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.cache/
+
+# Generation outputs (default --out paths from generate.py)
+data_new/
+out/
+output/
+logs/
+*.log
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large source corpora — exceed GitHub's 100MB/file limit.
+# Available on the HuggingFace dataset mirror.
+source/juliet_corpus.txt
+source/diversevul_corpus.txt
+auth_hf.py
+push_hf.py
+
+# Model weights — uploaded to the HuggingFace *model* repo, not GitHub (see push_model_hf.py)
+qwen_output*/
+*.safetensors
+*.bin
+
+# Eval prediction dumps (the summary tables in metrics/ capture the results)
+eval_3b_*/
+eval_outputs*/
+
+# Temp copies pulled from the server for diffing (see pull_from_server.sh)
+*.server.py
+metrics/*.server.*
+
+# Internal design scratch / research notebook (not part of the public repo)
+rag_final.txt
+v5_final.txt
+v5_skeptics.txt
+NCKH_issue_5.ipynb
+
+# Agent runtime: Mem0 local vector store + history db
+agent/.mem0_faiss/
+agent/**/history.db
+*.mem0/
+
+# v8 verifier runtime: blobless repo-clone caches (repo_handle.prepare_repo) + service scratch
+repo_cache/
+*_repo_cache/
+.verifier_cache/
+
+# Stale pre-v5 data_cleaning intermediates (not needed to reproduce v5)
+data_cleaning/keep_pass.jsonl
+data_cleaning/needs_regen.jsonl
+data_cleaning/needs_regen.bof.jsonl
+data_cleaning/tier2_synth_marker.jsonl
+data_cleaning/tier2_synth_marker.bof.jsonl
+data_cleaning/tier1_real_clean.jsonl
+
+# Juliet raw .c corpus (3000 files) — kept on disk for the HuggingFace dataset mirror, not GitHub
+source/juliet/

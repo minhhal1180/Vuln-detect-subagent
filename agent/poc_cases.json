@@ -1,0 +1,42 @@
+[
+  {
+    "name": "adapter_oob",
+    "gt": 1,
+    "code": "static int dev_resume(struct dev *d)\n{\n\tint i, ret = 0;\n\tfor (i = 0; i < MAX_NO_OF_ADAPTER_PER_DEVICE; i++) {\n\t\tret |= adapter_reset(&d->adapter[i]);\n\t}\n\treturn ret;\n}\n",
+    "repo": {
+      "defs.h": "#define MAX_NO_OF_ADAPTER_PER_DEVICE 8\nstruct adapter { int state; };\nstruct dev { struct adapter adapter[4]; };\n"
+    }
+  },
+  {
+    "name": "adapter_safe",
+    "gt": 0,
+    "code": "static int dev_resume(struct dev *d)\n{\n\tint i, ret = 0;\n\tfor (i = 0; i < MAX_NO_OF_ADAPTER_PER_DEVICE; i++) {\n\t\tret |= adapter_reset(&d->adapter[i]);\n\t}\n\treturn ret;\n}\n",
+    "repo": {
+      "defs.h": "#define MAX_NO_OF_ADAPTER_PER_DEVICE 4\nstruct adapter { int state; };\nstruct dev { struct adapter adapter[8]; };\n"
+    }
+  },
+  {
+    "name": "gbuf_overflow",
+    "gt": 1,
+    "code": "void store_record(const char *src, int n)\n{\n\tif (n <= 16)\n\t\tmemcpy(g_buf, src, n);\n}\n",
+    "repo": {
+      "defs.h": "char g_buf[8];\n"
+    }
+  },
+  {
+    "name": "gbuf_safe",
+    "gt": 0,
+    "code": "void store_record(const char *src, int n)\n{\n\tif (n <= 16)\n\t\tmemcpy(g_buf, src, n);\n}\n",
+    "repo": {
+      "defs.h": "char g_buf[64];\n"
+    }
+  },
+  {
+    "name": "table_oob",
+    "gt": 1,
+    "code": "void set_entry(int i)\n{\n\tif (i < LIMIT)\n\t\tg_table[i] = 0;\n}\n",
+    "repo": {
+      "defs.h": "int g_table[10];\n#define LIMIT 32\n"
+    }
+  }
+]
